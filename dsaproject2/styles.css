@@ -1,0 +1,119 @@
+:root {
+  --bg: #0f172a;
+  --panel: #111827;
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+  --blue: #3b82f6;
+  --yellow: #f59e0b;
+  --red: #ef4444;
+  --green: #22c55e;
+  --purple: #a855f7;
+  --speed: 1;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+}
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: #0b1220;
+  border-bottom: 1px solid #1f2937;
+}
+.app-header h1 { margin: 0; font-size: 20px; }
+.mode-strip button {
+  margin-left: 8px;
+  background: #1f2937;
+  color: var(--text);
+  border: 1px solid #374151;
+  border-radius: 6px;
+  padding: 6px 10px;
+}
+.app-body { display: grid; grid-template-columns: 280px 1fr; height: calc(100% - 56px); }
+.sidebar {
+  border-right: 1px solid #1f2937;
+  padding: 12px;
+  overflow: auto;
+}
+.sidebar-section h2 { font-size: 14px; margin: 10px 0; color: var(--muted); }
+#module-list, #recent-list { list-style: none; padding: 0; margin: 0; }
+#module-list li, #recent-list li { padding: 8px; border-radius: 6px; cursor: pointer; }
+#module-list li:hover { background: #111827; }
+.main { display: grid; grid-template-rows: auto 1fr auto auto; height: 100%; }
+.control-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  background: #0b1220;
+  border-bottom: 1px solid #1f2937;
+}
+.control-panel button, .control-panel input[type="number"], .control-panel input[type="text"], .control-panel input[type="range"] {
+  margin-right: 8px;
+  border-radius: 6px;
+  border: 1px solid #374151;
+  background: #1f2937;
+  color: var(--text);
+  padding: 6px 10px;
+}
+.speed-label { display: inline-flex; align-items: center; gap: 6px; }
+.viz {
+  position: relative;
+  background: #0b1220;
+  overflow: auto;
+}
+.info-panels { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 12px; }
+.panel { background: var(--panel); border: 1px solid #1f2937; border-radius: 10px; padding: 12px; min-height: 80px; }
+
+.bar {
+  position: absolute;
+  bottom: 0;
+  width: 22px;
+  background: #1f2937;
+  border: 1px solid #374151;
+  border-radius: 4px 4px 0 0;
+  transform: translate3d(0,0,0);
+  transition: transform calc(300ms/var(--speed)) ease, background-color calc(150ms/var(--speed)) ease, box-shadow calc(150ms/var(--speed)) ease;
+}
+.bar-label { position: absolute; top: -22px; left: 0; width: 100%; text-align: center; font-size: 12px; color: var(--muted); pointer-events: none; }
+.bar.active { background: var(--blue); box-shadow: 0 0 0 2px rgba(59,130,246,.4) inset; }
+.bar.compare { background: var(--yellow); }
+.bar.swap { background: var(--red); }
+.bar.sorted { background: var(--green); }
+
+.node {
+  position: absolute;
+  width: 38px;
+  height: 38px;
+  border-radius: 19px;
+  background: #1f2937;
+  border: 1px solid #374151;
+  display: grid;
+  place-items: center;
+  transform: translate3d(0,0,0);
+  transition: transform calc(300ms/var(--speed)) ease, background-color calc(150ms/var(--speed)) ease, box-shadow calc(150ms/var(--speed)) ease;
+}
+.node.active { background: var(--blue); }
+.node.rotate { background: var(--red); }
+.node.sorted { background: var(--green); }
+.bf { position: absolute; top: -18px; font-size: 12px; color: var(--muted); }
+
+.edge { position: absolute; height: 2px; background: #374151; transform-origin: 0 0; }
+.pointer { position: absolute; width: 10px; height: 10px; border-radius: 10px; background: var(--purple); box-shadow: 0 0 6px var(--purple); transition: transform calc(300ms/var(--speed)) ease; }
+
+.list-node { position: absolute; height: 40px; min-width: 40px; padding: 8px 12px; background: #1f2937; border: 1px solid #374151; border-radius: 8px; display: grid; place-items: center; transition: transform calc(300ms/var(--speed)) ease; }
+.arrow { position: absolute; height: 2px; background: #374151; transform-origin: 0 0; }
+
+.objectives { padding: 12px; }
+
+@media (max-width: 960px) {
+  .app-body { grid-template-columns: 1fr; }
+  .sidebar { display: none; }
+  .info-panels { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DSA Learning Platform</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header" role="banner" aria-label="Header">
+    <h1>Interactive DSA Platform</h1>
+    <div class="mode-strip">
+      <button id="mode-learning" aria-pressed="true">Learning Mode</button>
+      <button id="mode-challenge" aria-pressed="false">Challenge Mode</button>
+    </div>
+  </header>
+  <div class="app-body">
+    <aside class="sidebar" role="navigation" aria-label="Modules">
+      <div class="sidebar-section">
+        <h2>Modules</h2>
+        <ul id="module-list"></ul>
+      </div>
+      <div class="sidebar-section">
+        <h2>Recent</h2>
+        <ul id="recent-list"></ul>
+      </div>
+    </aside>
+    <main class="main" role="main">
+      <section class="control-panel" aria-label="Controls">
+        <div class="controls-left">
+          <button id="play">Play</button>
+          <button id="pause">Pause</button>
+          <button id="step">Step</button>
+          <button id="undo">Undo</button>
+          <button id="redo">Redo</button>
+          <button id="reset">Reset</button>
+          <label class="speed-label">Speed
+            <input id="speed" type="range" min="0.10" max="2.5" step="0.05" value="1" />
+          </label>
+        </div>
+        <div class="controls-right">
+          <input id="input-values" type="text" placeholder="Enter numbers comma-separated" aria-label="Custom input" />
+          <button id="load-input">Load</button>
+          <label>Size
+            <input id="random-size" type="number" min="5" max="200" value="30" />
+          </label>
+          <label>Range
+            <input id="random-min" type="number" value="1" />
+            <input id="random-max" type="number" value="100" />
+          </label>
+          <button id="randomize">Randomize</button>
+        </div>
+      </section>
+      <section id="viz" class="viz" aria-live="polite" aria-label="Visualization"></section>
+      <section class="info-panels">
+        <div id="explain" class="panel" aria-label="Explanation"></div>
+        <div id="metrics" class="panel" aria-label="Metrics"></div>
+      </section>
+      <section id="log" class="panel" aria-label="Operation Log"></section>
+      <section id="objectives" class="panel" aria-label="Learning Objectives"></section>
+    </main>
+  </div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
